@@ -2,7 +2,7 @@ name: Build Kemet Download
 
 on:
   push:
-    branches: [main]
+    branches: [main, pc-upgrade]
     tags: ['v*']
   workflow_dispatch:
 
