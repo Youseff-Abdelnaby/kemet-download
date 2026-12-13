@@ -3,314 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kemet Download - كيميت داونلود (YA Edition)</title>
-<style>
-  :root{
-    --bg:#12100c; --panel:#1c1913; --line:#3f3522; --text:#f3ecda; --muted:#a79d84;
-    --gold:#d9a93a; --gold2:#f0c75e; --ok:#58b368; --err:#e5645a;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px}
-  header{padding:18px 24px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:14px;background:linear-gradient(180deg, #18140e, var(--panel))}
-  header img{filter: drop-shadow(0 2px 4px rgba(217,169,58,0.3));}
-  header h1{margin:0;font-size:24px;color:var(--gold2);letter-spacing:1px;font-family:Georgia, serif}
-  header span{color:var(--muted);font-size:13px;border-right:1px solid var(--line);padding-right:12px}
-  main{max-width:960px;margin:0 auto;padding:20px 24px 60px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow: 0 4px 20px rgba(0,0,0,0.4)}
-  textarea{width:100%;min-height:110px;resize:vertical;background:#0f0d0a;color:var(--text);border:1px dashed var(--gold);border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:13px;direction:ltr;text-align:left}
-  textarea.drag{border-color:var(--gold2);background:#1a160c}
-  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:flex-end}
-  label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-  select{background:#0f0d0a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:120px;transition: all 0.3s ease}
-  select:focus{border-color:var(--gold);outline:none}
-  label.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text);padding-bottom:8px}
-  button{background:linear-gradient(135deg, var(--gold), #b8862b);color:#12100c;border:0;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow: 0 2px 6px rgba(0,0,0,0.3);transition: all 0.2s}
-  button:hover{background:var(--gold2);transform: translateY(-1px)}
-  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
-  button.ghost:hover{border-color:var(--gold);background:rgba(217,169,58,0.05)}
-  button.small{padding:5px 10px;font-size:12px}
-  .item{border-top:1px solid var(--line);padding:12px 0}
-  .item:first-child{border-top:0}
-  .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-  .url{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-  .bar{height:10px;background:#0f0d0a;border-radius:6px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
-  .bar>div{height:100%;background:linear-gradient(90deg,#d9a93a,#f0c75e,#fff);box-shadow: 0 0 10px rgba(240,199,94,0.6);width:0;transition: width 0.2s}
-  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}
-  .meta .line{direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .st-done{color:var(--ok)} .st-error{color:var(--err)}
-  .empty{color:var(--muted);text-align:center;padding:22px;font-style:italic}
-  .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7;border-right:3px solid var(--gold);padding-right:10px}
-  #log{white-space:pre-wrap;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;color:var(--gold2);margin-top:10px}
-  input[type=file]{display:none}
-  
-  /* تبهيت ونعومة عند اختيار صوت فقط أو عدم الحاجة لإعدادات الفيديو */
-  .audio-only-mode .video-exclusive {
-    opacity: 0.15;
-    pointer-events: none;
-    transform: scale(0.97);
-    filter: blur(1px);
-    transition: all 0.4s ease;
-  }
-  .welcome-toast {
-    background: linear-gradient(135deg, #1c1913, #2b2315);
-    border: 1px solid var(--gold);
-    color: var(--gold2);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-</style>
+<title>Kemet Download</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="home">
 <header>
-  <img src="app-icon.png" alt="Kemet Logo" style="width:48px;height:48px;border-radius:8px">
-  <div>
-    <h1>Kemet Download <span style="font-size: 11px; color: var(--gold); border: none; padding: 0;">YA Edition</span></h1>
-    <span>محمّل الوسائط الشامل والفرعوني (ألعاب، برامج، ملفات، فيديوهات) — بدون إعلانات</span>
+  <img src="logo.png" alt="Kemet" class="logo">
+  <div class="brand"><h1>Kemet Download</h1><span class="sub">كيميت داونلود — بدون إعلانات</span></div>
+  <div class="file-menu">
+    <button class="ghost small" id="saveSession">💾 حفظ الجلسة</button>
+    <button class="ghost small" id="openSession">📂 فتح جلسة</button>
+    <label class="chk"><input type="checkbox" id="auto" checked> ✓ حفظ تلقائي</label>
   </div>
 </header>
 
 <main>
-  <div class="welcome-toast" id="toastMsg">
-    ✨ بسم الله توكلنا على الله.. استعنا على الشقى بالله يا جو يا بطل! جاهز للتحميل بأقصى سرعة.
-  </div>
+  <!-- ===== الرئيسية ===== -->
+  <section class="page on" id="p-home">
+    <div class="blessing">
+      <div class="basmala">بسم الله توكلنا على الله ولا حول ولا قوة إلا بالله العلي العظيم</div>
+      <div class="free">برنامج Kemet Download للتحميل بصورة مجانية تماماً</div>
+      <div class="dua">« اللهم انفع به كل من استخدمه، وبارك لنا في العلم والعمل والرزق »</div>
+    </div>
+    <div class="toast" id="resumeBox" hidden>
+      <span id="resumeText"></span>
+      <span class="btns"><button class="small" id="resumeBtn">▶ كمّل من حيث وقفت</button>
+      <button class="ghost small" id="freshBtn">↺ ابدأ من الأول</button>
+      <button class="ghost small" id="resumeNo">تجاهل</button></span>
+    </div>
+    <div class="toast" id="toast" hidden></div>
 
-  <div class="card" id="controlCard">
-    <textarea id="urls" placeholder="الصق الروابط هنا (رابط في كل سطر)... أو اسحب ملف .txt وأفلته هنا للتحميل الجماعي"></textarea>
-    <div class="row" id="optionsRow">
-      <label>نوع الملف / الجودة
-        <select id="quality">
-          <option value="best">تلقائي شامل (ألعاب، ملفات، صور، فيديو)</option>
-          <option value="1080" selected>فيديو 1080p</option>
-          <option value="720">فيديو 720p</option>
-          <option value="audio">🎵 صوت فقط (Audio Only)</option>
-        </select>
-      </label>
-      <label class="video-exclusive">صيغة الفيديو
-        <select id="container">
-          <option value="mp4">MP4</option>
-          <option value="mkv">MKV</option>
-        </select>
-      </label>
-      <label class="video-exclusive">الكودك
-        <select id="codec">
-          <option value="any">تلقائي</option>
-          <option value="h264">H.264</option>
-          <option value="h265">H.265 (HEVC)</option>
-        </select>
-      </label>
-      <label>صيغة الصوت / الملف
-        <select id="audioFormat">
-          <option value="best">أعلى جودة (أصلي)</option>
-          <option value="mp3">MP3</option>
-          <option value="zip">ملف مضغوط / لعبة (ZIP/RAR)</option>
-        </select>
-      </label>
-      <label>تحميلات متزامنة
-        <select id="parallel">
-          <option>1</option><option>2</option><option>5</option><option selected>10</option>
-        </select>
-      </label>
-      <label class="chk"><input type="checkbox" id="playlist"> قائمة تشغيل / روابط متعددة</label>
+    <div class="card">
+      <textarea id="urls" placeholder="الصق الروابط هنا (رابط في كل سطر)... أو اسحب ملف .txt وأفلته هنا"></textarea>
+      <div class="row">
+        <label class="field" data-t="*">① نوع الملف
+          <select id="ftype">
+            <option value="video">🎬 فيديو</option>
+            <option value="audio">🎵 صوت</option>
+            <option value="image">🖼️ صورة</option>
+            <option value="file">📦 ملف / لعبة / مضغوط (ZIP, RAR…)</option>
+            <option value="auto">✨ تلقائي (يتعرف على الرابط)</option>
+          </select>
+        </label>
+        <label class="field" data-t="video auto">الجودة
+          <select id="quality">
+            <option value="best">أعلى جودة متاحة</option><option value="4320">8K (4320p)</option><option value="2160">4K (2160p)</option>
+            <option value="1440">2K (1440p)</option><option value="1080" selected>1080p</option><option value="720">720p</option>
+            <option value="480">480p</option><option value="360">360p</option><option value="240">240p</option><option value="144">144p</option>
+          </select>
+        </label>
+        <label class="field" data-t="video auto">صيغة الفيديو
+          <select id="container"><option value="mp4">MP4</option><option value="mkv">MKV</option><option value="webm">WebM</option><option value="mov">MOV</option></select>
+        </label>
+        <label class="field" data-t="video auto">الكودك
+          <select id="codec">
+            <option value="any">تلقائي</option><option value="h264">H.264 (AVC)</option><option value="h265">H.265 (HEVC) — يعيد الترميز</option>
+            <option value="vp9">VP9</option><option value="av1">AV1</option>
+          </select>
+        </label>
+        <label class="field" data-t="audio">صيغة الصوت
+          <select id="audioFormat">
+            <option value="best">أعلى جودة (أصلي)</option><option value="mp3">MP3</option><option value="m4a">M4A (AAC)</option><option value="aac">AAC</option>
+            <option value="opus">Opus</option><option value="vorbis">OGG (Vorbis)</option><option value="flac">FLAC (بدون فقد)</option><option value="wav">WAV (بدون فقد)</option>
+          </select>
+        </label>
+        <label class="field" data-t="audio">جودة الصوت
+          <select id="audioBitrate"><option value="0">الأعلى</option><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192">192 kbps</option><option value="128">128 kbps</option><option value="96">96 kbps</option></select>
+        </label>
+        <label class="field" data-t="image">صيغة الصورة
+          <select id="imgFormat"><option value="original">الأصلية (بدون تحويل)</option><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
+        </label>
+        <label class="field" data-t="image">جودة الصورة
+          <select id="imgQuality"><option value="100">أقصى</option><option value="92" selected>عالية</option><option value="80">جيدة</option><option value="60">متوسطة</option></select>
+        </label>
+        <label class="field" data-t="video audio auto">كوكيز المتصفح
+          <select id="cookies"><option value="none">بدون</option><option value="chrome">Chrome</option><option value="edge">Edge</option><option value="firefox">Firefox</option></select>
+        </label>
+        <label class="field" data-t="*">تحميلات متزامنة
+          <select id="parallel"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option selected>10</option><option>15</option><option>20</option></select>
+        </label>
+        <label class="field chk" data-t="video audio auto"><input type="checkbox" id="playlist"> قائمة تشغيل (تتفكك لفيديوهات منفصلة)</label>
+      </div>
+      <div class="row">
+        <button id="start">⚡ ابدأ التحميل</button>
+        <button class="ghost" id="importTxt">📁 استيراد ملف .txt</button>
+        <button class="ghost" id="openFolder">📂 فتح مجلد التحميلات</button>
+        <button class="ghost" id="update">🔄 تحديث محرك التحميل</button>
+      </div>
+      <div class="note" id="hint"></div>
+      <div id="log"></div>
     </div>
-    <div class="row" style="margin-top: 16px;">
-      <button id="start">⚡ ابدأ التحميل</button>
-      <button class="ghost" id="pickTxt">📁 استيراد ملف .txt</button>
-      <input type="file" id="txtFile" accept=".txt,text/plain">
-      <button class="ghost" id="openFolder">📂 فتح مجلد التحميلات</button>
-      <button class="ghost" id="update">🔄 تحديث محرك التحميل</button>
-    </div>
-    <div class="note">
-      <b>نظام كيميت الذكي:</b> البرنامج يتعرف تلقائياً على الروابط سواء كانت ملفات عادية، ألعاب ضخمة، صور، أو فيديوهات ويحفظها في مجلد <code>التنزيلات ‹ Kemet Download</code> مع إمكانية الاستئناف التلقائي عند انقطاع الإنترنت.
-    </div>
-    <div id="log"></div>
-  </div>
 
-  <div class="card">
-    <div class="top" style="margin-bottom:6px">
-      <strong>قائمة التحميل النشطة (سرعة + حجم + الوقت الإجمالي)</strong>
-      <span>
-        <button class="ghost small" id="pauseAll">إيقاف الكل</button>
-        <button class="ghost small" id="clearDone">مسح المنتهي</button>
-      </span>
+    <div class="card">
+      <div class="card-head"><strong>قائمة التحميل</strong>
+        <span><button class="ghost small" id="resumeAll">▶ استئناف الكل</button> <button class="ghost small" id="pauseAll">إيقاف الكل</button> <button class="ghost small" id="clearDone">مسح المنتهي</button></span></div>
+      <div id="list"></div>
     </div>
-    <div id="list"></div>
-  </div>
+  </section>
+
+  <!-- ===== التحويلات ===== -->
+  <section class="page" id="p-conv">
+    <div class="card">
+      <div class="row first">
+        <button id="cPick">📁 اختار ملفات للتحويل</button>
+        <button class="ghost" id="cStart">⚡ ابدأ التحويل</button>
+        <button class="ghost" id="cOpen">📂 فتح مجلد التحويلات</button>
+        <button class="ghost" id="cClear">مسح الكل</button>
+        <label class="field" style="min-width:200px">حوّل الكل إلى <select id="cBulk"><option value="">—</option></select></label>
+      </div>
+      <div class="row">
+        <label class="field" data-c="video">ترميز الفيديو
+          <select id="vcodec"><option value="h264">H.264</option><option value="h265">H.265 (HEVC)</option><option value="vp9">VP9</option><option value="av1">AV1</option><option value="copy">نسخ بدون إعادة ترميز</option></select></label>
+        <label class="field" data-c="video">جودة الفيديو
+          <select id="crf"><option value="18">عالية جداً</option><option value="23" selected>عالية</option><option value="28">متوسطة (حجم أصغر)</option></select></label>
+        <label class="field" data-c="video">الدقة
+          <select id="height"><option value="0">الأصلية</option><option value="2160">4K</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
+        <label class="field" data-c="video audio">جودة الصوت
+          <select id="abitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></label>
+        <label class="field" data-c="image">جودة الصورة
+          <select id="iq"><option value="100">أقصى</option><option value="92" selected>عالية</option><option value="75">متوسطة</option></select></label>
+        <label class="field" data-c="image">أكبر بُعد
+          <select id="resize"><option value="0">الأصلي</option><option value="4096">4096px</option><option value="2048">2048px</option><option value="1024">1024px</option><option value="512">512px</option></select></label>
+      </div>
+      <div class="note">اختار أي ملف (أو اسحبه هنا) وهيظهر لك كل الصيغ اللي يقدر يحوّله لها، حتى لو على أكتر من خطوة. التحويل بيشتغل في الخلفية من غير ما يفتح أي برنامج، والناتج بيتحفظ في مجلد <code>Converted</code> جوه مجلد التحميلات. الصيغ المعتمدة على أدوات خارجية (Blender, Inkscape…) بتظهر معتّمة لحد ما تثبّت الأداة (الإعدادات ‹ الأدوات).</div>
+    </div>
+    <div class="card"><div class="card-head"><strong>ملفات التحويل</strong></div><div id="clist"></div></div>
+  </section>
+
+  <!-- ===== الإعدادات ===== -->
+  <section class="page" id="p-settings">
+    <div class="card">
+      <h2>📂 مكان حفظ الملفات</h2>
+      <div class="path" id="dirPath">…</div>
+      <div class="row"><button id="dirChange">تغيير المكان</button><button class="ghost" id="dirReset">الافتراضي</button><button class="ghost" id="dirOpen">فتح المجلد</button></div>
+      <div class="note">التحميلات والتحويلات بتتحفظ هنا. التغيير بيسري على العمليات الجديدة.</div>
+    </div>
+    <div class="card">
+      <h2>🧰 الأدوات</h2>
+      <div class="row first"><button id="engInstall">🔄 تثبيت / تحديث المحركات (yt-dlp + FFmpeg + Deno)</button></div>
+      <div id="engLog" class="log"></div>
+      <div id="tools"></div>
+    </div>
+    <div class="card">
+      <h2>ℹ️ عن البرنامج</h2>
+      <p>Kemet Download — الإصدار <b id="ver">—</b></p>
+      <p class="note">© 2026 Youseff Abdelnaby — برنامج مغلق المصدر. مكونات yt-dlp وFFmpeg تحت رخصها الخاصة.</p>
+    </div>
+  </section>
 </main>
 
-<script>
-const { invoke } = window.__TAURI__.core;
-const { listen } = window.__TAURI__.event;
+<dialog id="setup">
+  <h2>أهلاً بك في Kemet Download 𓂀</h2>
+  <p>اختار المكان اللي تحب نحفظ فيه ملفاتك. تقدر تغيّره في أي وقت من الإعدادات.</p>
+  <div class="path" id="setupPath">…</div>
+  <div class="row"><button id="setupChange" class="ghost">تغيير المكان</button><button id="setupOk">ابدأ</button></div>
+</dialog>
 
-const $ = (id) => document.getElementById(id);
-let items = [];
-let nextId = 1;
-let workers = 0;
-let renderQueued = false;
-
-const STATUS_AR = { waiting: "في الانتظار", downloading: "جاري التحميل", paused: "متوقف مؤقتاً", done: "تم التحميل بنجاح 🏆", error: "فشل" };
-
-// تفاعل ذكي: تبهت إعدادات الفيديو بانيميشن ناعم عند اختيار صوت أو ملفات غير فيديو
-$("quality").onchange = (e) => {
-  const card = $("controlCard");
-  if (e.target.value === "audio") {
-    card.classList.add("audio-only-mode");
-  } else {
-    card.classList.remove("audio-only-mode");
-  }
-};
-
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-}
-
-function addUrls(text) {
-  const found = text.match(/https?:\/\/[^\s"'<>]+/g) || [];
-  let added = 0;
-  for (const url of found) {
-    if (items.some((i) => i.url === url && i.status !== "done" && i.status !== "error")) continue;
-    items.push({ id: nextId++, url, status: "waiting", pct: 0, line: "", err: "" });
-    added++;
-  }
-  render();
-  return added;
-}
-
-function getOpts(url) {
-  return {
-    url,
-    quality: $("quality").value,
-    container: $("container").value,
-    codec: $("codec").value,
-    audioFormat: $("audioFormat").value,
-    playlist: $("playlist").checked,
-  };
-}
-
-async function worker() {
-  workers++;
-  try {
-    while (true) {
-      const it = items.find((i) => i.status === "waiting");
-      if (!it) break;
-      it.status = "downloading";
-      it.err = "";
-      render();
-      try {
-        await invoke("download", { id: it.id, opts: getOpts(it.url) });
-        it.status = "done";
-        it.pct = 100;
-        // رسالة نجاح مصرية لطيفة (تم تصحيح الخطأ البرمجي هنا بنجاح)
-        $("toastMsg").innerHTML = `🎉 ألف مبروك يا بطل! التحميل خلص بنجاح، استمتع بوقتك!`;
-      } catch (e) {
-        if (String(e) === "paused") it.status = "paused";
-        else { it.status = "error"; it.err = String(e); }
-      }
-      render();
-    }
-  } finally {
-    workers--;
-  }
-}
-
-function startQueue() {
-  const n = parseInt($("parallel").value, 10) || 10;
-  while (workers < n && items.some((i) => i.status === "waiting")) worker();
-}
-
-function render() {
-  if (renderQueued) return;
-  renderQueued = true;
-  setTimeout(() => { renderQueued = false; draw(); }, 150);
-}
-
-function draw() {
-  const box = $("list");
-  if (!items.length) { box.innerHTML = '<div class="empty">لسه مفيش روابط في القائمة. الصق روابطك هنا أو اسحب ملف .txt للبدء!</div>'; return; }
-  box.innerHTML = items.map((it) => {
-    const stClass = it.status === "done" ? "st-done" : it.status === "error" ? "st-error" : "";
-    const pct = Math.max(0, Math.min(100, it.pct || 0));
-    let btns = "";
-    if (it.status === "downloading") btns += `<button class="ghost small" onclick="pauseItem(${it.id})">إيقاف مؤقت</button>`;
-    if (it.status === "paused" || it.status === "error") btns += `<button class="small" onclick="resumeItem(${it.id})">${it.status === "error" ? "إعادة المحاولة" : "استئناف"}</button>`;
-    btns += ` <button class="ghost small" onclick="removeItem(${it.id})">حذف</button>`;
-    const info = it.status === "error" ? esc(it.err) : esc(it.line || "جاري قياس السرعة والمساحة...");
-    return `<div class="item">
-      <div class="top"><div class="url">${esc(it.url)}</div><div>${btns}</div></div>
-      <div class="bar"><div style="width:${pct}%"></div></div>
-      <div class="meta"><span class="${stClass}">${STATUS_AR[it.status]} — ${pct.toFixed(1)}%</span><span class="line">${info}</span></div>
-    </div>`;
-  }).join("");
-}
-
-window.pauseItem = (id) => { invoke("pause", { id }); };
-window.resumeItem = (id) => {
-  const it = items.find((i) => i.id === id);
-  if (!it) return;
-  it.status = "waiting";
-  render();
-  startQueue();
-};
-window.removeItem = (id) => {
-  invoke("pause", { id });
-  items = items.filter((i) => i.id !== id);
-  render();
-};
-
-listen("progress", (e) => {
-  const p = e.payload;
-  const it = items.find((i) => i.id === p.id);
-  if (!it) return;
-  if (p.percent !== null && p.percent !== undefined) it.pct = p.percent;
-  it.line = p.line;
-  render();
-});
-
-$("start").onclick = () => {
-  const n = addUrls($("urls").value);
-  if (n) $("urls").value = "";
-  startQueue();
-};
-$("pauseAll").onclick = () => {
-  items.forEach((i) => { if (i.status === "waiting") i.status = "paused"; });
-  items.forEach((i) => { if (i.status === "downloading") invoke("pause", { id: i.id }); });
-  render();
-};
-$("clearDone").onclick = () => { items = items.filter((i) => i.status !== "done"); render(); };
-$("openFolder").onclick = () => invoke("open_folder").catch((e) => alert(e));
-$("update").onclick = async () => {
-  $("log").textContent = "جاري تحديث محرك التحميل الذكي...";
-  try { $("log").textContent = await invoke("update_engine"); }
-  catch (e) { $("log").textContent = String(e); }
-};
-
-async function importFile(file) {
-  if (!file) return;
-  const text = await file.text();
-  const n = addUrls(text);
-  $("log").textContent = `تمت إضافة ${n} رابط من الملف ${file.name}. اضغط "ابدأ التحميل".`;
-}
-$("pickTxt").onclick = () => $("txtFile").click();
-$("txtFile").onchange = (e) => { importFile(e.target.files[0]); e.target.value = ""; };
-const ta = $("urls");
-["dragenter", "dragover"].forEach((ev) => ta.addEventListener(ev, (e) => { e.preventDefault(); ta.classList.add("drag"); }));
-["dragleave", "drop"].forEach((ev) => ta.addEventListener(ev, (e) => { e.preventDefault(); ta.classList.remove("drag"); }));
-ta.addEventListener("drop", (e) => {
-  const f = e.dataTransfer.files && e.dataTransfer.files[0];
-  if (f) importFile(f);
-  else { const t = e.dataTransfer.getData("text"); if (t) ta.value += (ta.value ? "\n" : "") + t; }
-});
-window.addEventListener("dragover", (e) => e.preventDefault());
-window.addEventListener("drop", (e) => e.preventDefault());
-
-document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.key === "Enter") $("start").click();
-  if (e.ctrlKey && e.key.toLowerCase() === "o") { e.preventDefault(); $("openFolder").click(); }
-});
-
-draw();
-</script>
+<div id="aura"><span>𓂀</span><span>𓆣</span><span>𓋹</span><span>𓇳</span><span>𓊖</span></div>
+<nav>
+  <button class="nb on" data-p="home"><i>🏠</i><span class="lb">الرئيسية</span></button>
+  <button class="nb" data-p="conv"><i>🔄</i><span class="lb">التحويلات</span></button>
+  <button class="nb" data-p="settings"><i>⚙️</i><span class="lb">الإعدادات</span></button>
+</nav>
+<script src="js/app.js"></script>
 </body>
 </html>

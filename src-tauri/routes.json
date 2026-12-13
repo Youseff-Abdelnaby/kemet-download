@@ -1,0 +1,35 @@
+{
+  "_doc": "طرق التحويل الخارجية. ffmpeg مدمج (صوت/فيديو/صور/ترجمة). لإضافة صيغة: أضف سطراً في routes. المتغيرات: {in} {out} {outdir} {to} {q}. kind: exec | blender3d | archive. يمكن الإضافة من ملف routes.user.json في مجلد بيانات البرنامج.",
+  "tools": {
+    "magick": { "name": "ImageMagick", "exe": "magick", "hints": ["%ProgramFiles%/ImageMagick-*/magick.exe"], "get": "https://imagemagick.org/script/download.php#windows" },
+    "inkscape": { "name": "Inkscape", "exe": "inkscape", "hints": ["%ProgramFiles%/Inkscape/bin/inkscape.exe"], "get": "https://inkscape.org/release/" },
+    "vtracer": { "name": "VTracer", "exe": "vtracer", "get": "https://github.com/visioncortex/vtracer/releases" },
+    "rembg": { "name": "rembg (إزالة الخلفية)", "exe": "rembg", "get": "https://github.com/danielgatis/rembg  (pip install \"rembg[cli]\")" },
+    "blender": { "name": "Blender", "exe": "blender", "hints": ["%ProgramFiles%/Blender Foundation/Blender */blender.exe"], "get": "https://www.blender.org/download/" },
+    "assimp": { "name": "Assimp", "exe": "assimp", "get": "https://github.com/assimp/assimp/releases" },
+    "soffice": { "name": "LibreOffice", "exe": "soffice", "hints": ["%ProgramFiles%/LibreOffice/program/soffice.exe", "%ProgramFiles(x86)%/LibreOffice/program/soffice.exe"], "get": "https://www.libreoffice.org/download/" },
+    "pandoc": { "name": "Pandoc", "exe": "pandoc", "hints": ["%LOCALAPPDATA%/Pandoc/pandoc.exe", "%ProgramFiles%/Pandoc/pandoc.exe"], "get": "https://pandoc.org/installing.html" },
+    "ebook-convert": { "name": "Calibre", "exe": "ebook-convert", "hints": ["%ProgramFiles%/Calibre2/ebook-convert.exe"], "get": "https://calibre-ebook.com/download_windows" },
+    "tar": { "name": "bsdtar (مدمج في ويندوز 10/11)", "exe": "tar", "get": "" }
+  },
+  "nodes": {
+    "png-nobg": { "ext": "png", "label": "PNG بدون خلفية", "group": "🖼️ صور" }
+  },
+  "routes": [
+    { "from": ["psd","psb","heic","heif","avif","dds","exr","hdr","cr2","cr3","nef","arw","dng","orf","raf","rw2","jp2","jxl","pcx","sgi","xpm","pbm","tga","tiff","tif"], "to": ["png","jpg","webp","tiff","bmp"], "tool": "magick", "args": ["{in}[0]", "-quality", "{q}", "{out}"] },
+    { "from": ["psd","psb","heic","heif","avif","dds","exr","hdr","cr2","cr3","nef","arw","dng","orf","raf","rw2","jp2","jxl","pcx","sgi","xpm","pbm","tga","tiff","tif","png","jpg","jpeg","webp","bmp","gif"], "to": ["ico"], "tool": "magick", "args": ["{in}[0]", "-background", "none", "-resize", "256x256", "-define", "icon:auto-resize=256,128,64,48,32,16", "{out}"] },
+    { "from": ["png","jpg","jpeg","webp","bmp","tiff","tif","gif"], "to": ["pdf"], "tool": "magick", "args": ["{in}", "{out}"] },
+    { "from": ["ai","eps","pdf","emf","wmf","cdr","vsd","wpg","svgz"], "to": ["svg","png"], "tool": "inkscape", "args": ["{in}", "--export-type={to}", "--export-filename={out}"] },
+    { "from": ["svg","svgz"], "to": ["png","pdf","eps","ps","emf","wmf"], "tool": "inkscape", "args": ["{in}", "--export-type={to}", "--export-filename={out}"] },
+    { "from": ["png","jpg","jpeg","bmp","webp"], "to": ["svg"], "tool": "vtracer", "args": ["--input", "{in}", "--output", "{out}"] },
+    { "from": ["png","jpg","jpeg","bmp","webp"], "to": ["png-nobg"], "tool": "rembg", "args": ["i", "{in}", "{out}"] },
+    { "from": ["blend","obj","fbx","glb","gltf","stl","ply","dae","usd","usda","usdc","usdz","abc"], "to": ["glb","gltf","fbx","obj","stl","ply","dae","usd","usda","usdc","abc","blend"], "tool": "blender", "kind": "blender3d" },
+    { "from": ["obj","stl","ply","dae","3ds","glb","gltf","x","off","ase","b3d","lwo","dxf","ifc","3mf","ms3d","md5mesh"], "to": ["obj","stl","ply","dae","3ds","glb","gltf","x3d","3mf"], "tool": "assimp", "args": ["export", "{in}", "{out}"] },
+    { "from": ["doc","docx","odt","rtf","txt","html","htm","wps"], "to": ["pdf","docx","odt","rtf","txt","html"], "tool": "soffice", "args": ["--headless", "--convert-to", "{to}", "--outdir", "{outdir}", "{in}"] },
+    { "from": ["xls","xlsx","ods","csv"], "to": ["pdf","xlsx","ods","csv","html"], "tool": "soffice", "args": ["--headless", "--convert-to", "{to}", "--outdir", "{outdir}", "{in}"] },
+    { "from": ["ppt","pptx","odp"], "to": ["pdf","pptx","odp"], "tool": "soffice", "args": ["--headless", "--convert-to", "{to}", "--outdir", "{outdir}", "{in}"] },
+    { "from": ["md","markdown","html","htm","docx","odt","epub","rst","tex","txt","org"], "to": ["docx","html","epub","odt","md","rst","tex","txt"], "tool": "pandoc", "args": ["{in}", "-o", "{out}", "--standalone"] },
+    { "from": ["epub","mobi","azw3","fb2","docx","pdf","txt","html","rtf","lit","cbz"], "to": ["epub","mobi","azw3","pdf","docx","txt","html","fb2"], "tool": "ebook-convert", "args": ["{in}", "{out}"] },
+    { "from": ["zip","7z","rar","tar","tar.gz","tgz","tar.bz2","tar.xz","iso","cab"], "to": ["zip","7z","tar","tar.gz","tar.bz2","tar.xz"], "tool": "tar", "kind": "archive" }
+  ]
+}

@@ -1,0 +1,76 @@
+:root{--bg:#12100c;--panel:#1c1913;--line:#3f3522;--text:#f3ecda;--muted:#a79d84;--gold:#d9a93a;--gold2:#f0c75e;--ok:#58b368;--err:#e5645a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;padding-bottom:96px;min-height:100vh}
+header{padding:14px 24px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,#18140e,var(--panel))}
+.logo{width:48px;height:48px;border-radius:8px;filter:drop-shadow(0 2px 6px rgba(217,169,58,.4))}
+.brand{display:flex;flex-direction:column}
+h1{margin:0;font-size:24px;color:var(--gold2);letter-spacing:1px;font-family:Georgia,serif}
+h2{margin:0 0 10px;font-size:17px;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13px}
+.file-menu{margin-right:auto;display:flex;gap:10px;align-items:center}
+main{max-width:1000px;margin:0 auto;padding:20px 24px}
+.page{display:none}
+.page.on{display:block;animation:enter .6s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px);filter:brightness(2) saturate(1.4)}to{opacity:1;transform:none;filter:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+textarea{width:100%;min-height:110px;resize:vertical;background:#0f0d0a;color:var(--text);border:1px dashed var(--gold);border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:13px;direction:ltr;text-align:left}
+textarea.drag,.dragging textarea{border-color:var(--gold2);background:#1a160c}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:flex-end}
+.row.first{margin-top:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+select{background:#0f0d0a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:120px;transition:border-color .3s}
+select:focus{border-color:var(--gold);outline:none}
+option:disabled{color:#5d5644}
+label.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text)}
+.field{transition:opacity .4s,filter .4s,transform .4s}
+.field.na{opacity:.16;filter:blur(1.6px) grayscale(.7);transform:scale(.96);pointer-events:none}
+button{background:linear-gradient(135deg,var(--gold),#b8862b);color:#12100c;border:0;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:all .2s;font-family:inherit}
+button:hover{background:var(--gold2);transform:translateY(-1px)}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500;box-shadow:none}
+button.ghost:hover{border-color:var(--gold);background:rgba(217,169,58,.06)}
+button.small{padding:5px 10px;font-size:12px}
+button:disabled{opacity:.4;pointer-events:none}
+.blessing{text-align:center;margin-bottom:14px;padding:12px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(135deg,#1c1913,#2b2315)}
+.basmala{color:var(--gold2);font-size:16px;font-weight:700}.free{margin:4px 0;font-size:13px}.dua{color:var(--muted);font-size:12px}
+.toast{background:linear-gradient(135deg,#1c1913,#2b2315);border:1px solid var(--gold);color:var(--gold2);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast[hidden]{display:none}.toast .btns{display:flex;gap:8px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.url{direction:ltr;text-align:left;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.url small{color:var(--muted);display:block}
+.bar{height:10px;background:#0f0d0a;border-radius:6px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,#d9a93a,#f0c75e,#fff);box-shadow:0 0 10px rgba(240,199,94,.6);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}
+.meta .line{direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-done{color:var(--ok)}.st-error{color:var(--err)}
+.empty{color:var(--muted);text-align:center;padding:22px;font-style:italic}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8;border-right:3px solid var(--gold);padding-right:10px}
+#log,.log{white-space:pre-wrap;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;color:var(--gold2);margin-top:10px}
+.path{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:13px;background:#0f0d0a;border:1px solid var(--line);border-radius:8px;padding:10px;word-break:break-all}
+code{color:var(--gold2)}
+.crow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+.crow .ext{background:#0f0d0a;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--gold2);margin-inline-start:8px}
+.tool{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}
+.tool a,.tool .get{color:var(--gold2);font-size:12px;direction:ltr}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:14px;padding:22px;max-width:520px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+/* ===== التنقل السفلي + الإضاءة الفرعونية ===== */
+nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;background:rgba(28,25,19,.92);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);z-index:20}
+.nb{background:transparent;color:var(--muted);box-shadow:none;border:1px solid transparent;border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:0;font-size:14px;font-weight:600}
+.nb i{font-style:normal;font-size:20px}
+.nb .lb{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s ease,opacity .45s ease,margin .45s}
+.nb.on{color:var(--gold2);border-color:var(--gold);background:rgba(217,169,58,.08);animation:glow 2.6s ease-in-out infinite}
+.nb.on .lb{max-width:120px;opacity:1;margin-right:8px;background:linear-gradient(90deg,var(--gold),#fff6c8,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 3s linear infinite}
+.nb:hover{transform:none;background:rgba(217,169,58,.1)}
+@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(217,169,58,.35),inset 0 0 6px rgba(217,169,58,.15)}50%{box-shadow:0 0 22px rgba(240,199,94,.7),inset 0 0 10px rgba(240,199,94,.25)}}
+@keyframes shine{to{background-position:-200% 0}}
+#aura{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse at 50% 100%,rgba(240,199,94,.18),transparent 60%),radial-gradient(ellipse at 50% 0%,rgba(217,169,58,.1),transparent 55%)}
+#aura span{position:absolute;font-family:"Segoe UI Historic","Noto Sans Egyptian Hieroglyphs",serif;font-size:42px;color:rgba(240,199,94,.16);animation:float 9s ease-in-out infinite;text-shadow:0 0 18px rgba(240,199,94,.35)}
+#aura span:nth-child(1){left:6%;top:30%}#aura span:nth-child(2){right:8%;top:22%;animation-delay:-2s}#aura span:nth-child(3){left:12%;bottom:22%;animation-delay:-4s}#aura span:nth-child(4){right:14%;bottom:26%;animation-delay:-6s}#aura span:nth-child(5){left:50%;top:14%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-16px);opacity:1}}
+body:not([data-page=home]) #aura{opacity:1}
+body[data-page=home] #aura{opacity:.0}
+body.flash::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:15;background:linear-gradient(105deg,transparent 35%,rgba(240,199,94,.28) 50%,transparent 65%);animation:sweep .9s ease-out forwards}
+@keyframes sweep{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header,main{position:relative;z-index:1}
